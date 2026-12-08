@@ -24,7 +24,7 @@ export const NewPassword = () => {
     // Comprobar que el token sea válido
     useEffect(() => {
         const comprobarToken = async () => {
-            const url = `http://localhost:3000/api/recuperarpassword/${token}`
+            const url = `${import.meta.env.VITE_BACKEND_URL}/recuperarpassword/${token}`
 
             const response = await fetchDataBackend(url)
 
@@ -36,7 +36,7 @@ export const NewPassword = () => {
 
     // Guardar la nueva contraseña
     const onSubmit = async (data) => {
-        const url = `http://localhost:3000/api/nuevopassword/${token}`
+        const url = `${import.meta.env.VITE_BACKEND_URL}/nuevopassword/${token}`
 
         const response = await fetchDataBackend(
             url,

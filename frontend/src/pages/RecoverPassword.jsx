@@ -15,7 +15,7 @@ export const RecoverPassword = () => {
     } = useForm()
 
     const onSubmit = async (data) => {
-        const url = 'http://localhost:3000/api/recuperarpassword'
+        const url = `${import.meta.env.VITE_BACKEND_URL}/recuperarpassword`
 
         const response = await fetchDataBackend(
             url,
