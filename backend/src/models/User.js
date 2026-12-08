@@ -62,7 +62,7 @@ userSchema.methods.matchPassword = async function (password) {
 }
 
 userSchema.methods.createToken = function () {
-    return randomBytes(2).toString('hex').toUpperCase()
+    return randomBytes(32).toString('hex')
 }
 
 const User = mongoose.model('User', userSchema)

@@ -1,6 +1,6 @@
-import sendMail from '../config/nodemailer.js'
+import sendMail from '../config/brevo.js'
 
-const plantillaCorreo = ({ titulo, mensaje, textoBoton, url, token, aviso }) => `
+const plantillaCorreo = ({ titulo, mensaje, textoBoton, url, aviso }) => `
     <!DOCTYPE html>
     <html lang="es">
     <head>
@@ -34,12 +34,6 @@ const plantillaCorreo = ({ titulo, mensaje, textoBoton, url, token, aviso }) => 
                                 <p style="margin: 0 0 22px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; word-break: break-all;">
                                     <a href="${url}" style="color: #b91c1c; word-break: break-all;">${url}</a>
                                 </p>
-                                <p style="margin: 0 0 8px; color: #374151; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6;">Tu token es:</p>
-                                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%; border: 1px solid #fecaca; border-radius: 8px; background-color: #fef2f2;">
-                                    <tr>
-                                        <td style="padding: 14px 16px; border-radius: 8px; color: #7f1d1d; font-family: 'Courier New', Courier, monospace; font-size: 15px; line-height: 1.6; word-break: break-all;">${token}</td>
-                                    </tr>
-                                </table>
                             </td>
                         </tr>
                     </table>
