@@ -1,7 +1,6 @@
 
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
+import { Link } from 'react-router'
 import { useFetch } from '../hooks/useFetch'
 
 export const RecoverPassword = () => {
@@ -32,7 +31,6 @@ export const RecoverPassword = () => {
         <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-rose-600 px-4 py-10">
             <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-red-400/20 blur-3xl" />
-            <ToastContainer />
 
             <form
                 onSubmit={handleSubmit(onSubmit)}

@@ -39,7 +39,7 @@ const confirmarMail = async (req, res) => {
         const user = await User.findOne({ token })
 
         if (!user) {
-            return res.status(404).json({ msg: 'Token no válido' })
+            return res.redirect(`${process.env.URL_FRONTEND}confirmacion?estado=error`)
         }
 
         user.token = ''
@@ -47,7 +47,7 @@ const confirmarMail = async (req, res) => {
 
         await user.save()
 
-        res.json({ msg: 'Correo confirmado correctamente, ya puedes iniciar sesión' })
+        res.redirect(`${process.env.URL_FRONTEND}confirmacion?estado=exito`)
     } catch (error) {
         console.error(error)
         res.status(500).json({ msg: 'Error del servidor' })
@@ -109,6 +109,10 @@ const crearNuevoPassword = async (req, res) => {
         return res.status(400).json({ msg: 'Todos los campos son obligatorios' })
     }
 
+    if (password.length < 8) {
+        return res.status(400).json({ msg: "La contraseña debe tener al menos 8 caracteres"})
+    }
+
     if (password !== confirmpassword) {
         return res.status(400).json({ msg: 'Las contraseñas no coinciden' })
     }
@@ -118,6 +122,12 @@ const crearNuevoPassword = async (req, res) => {
 
         if (!user) {
             return res.status(404).json({ msg: 'Token no válido' })
+        }
+
+        // NUEVA CONTRASEÑA != ACTUAL CONTRASEÑA
+        const mismaPassword = await user.matchPassword(password)
+        if (mismaPassword) {
+            return res.status(400).json({ msg: "La nueva contraseña no puede ser igual a la anterior"})
         }
 
         user.password = await user.encryptPassword(password)

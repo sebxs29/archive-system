@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { MdVisibility, MdVisibilityOff } from "react-icons/md"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router"
 import { useForm } from "react-hook-form"
-import { ToastContainer } from 'react-toastify'
 import { useFetch } from "../hooks/useFetch"
 
 export const Register = () => {
@@ -21,9 +20,7 @@ export const Register = () => {
        
         if (response) {
             reset()
-            setTimeout(() => {
-                navigate("/login")
-            }, 2000)
+            navigate("/login")
         }
     }
 
@@ -31,7 +28,7 @@ export const Register = () => {
         <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-rose-600 px-4 py-10">
             <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-red-400/20 blur-3xl" />
-            <ToastContainer />
+
 
             <section className="relative z-10 w-full max-w-md rounded-2xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
                 <h1 className="mb-2 text-center text-3xl font-bold text-white">Bienvenido(a)</h1>

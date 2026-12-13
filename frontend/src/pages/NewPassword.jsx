@@ -1,11 +1,13 @@
-
+import { MdVisibility, MdVisibilityOff } from "react-icons/md"
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
+import { Link, useNavigate, useParams } from 'react-router'
 import { useFetch } from '../hooks/useFetch'
 
 export const NewPassword = () => {
+
+    const [showPassword, setShowPassword] = useState(false)
+    const [showConfirm, setShowConfirm] = useState(false)
     const { token } = useParams()
     const navigate = useNavigate()
     const { fetchDataBackend, loading } = useFetch()
@@ -94,7 +96,6 @@ export const NewPassword = () => {
         <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-red-950 via-red-800 to-rose-600 px-4 py-10">
             <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-rose-400/20 blur-3xl" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-red-400/20 blur-3xl" />
-            <ToastContainer />
 
             <form
                 onSubmit={handleSubmit(onSubmit)}
@@ -113,20 +114,31 @@ export const NewPassword = () => {
                         Nueva contraseña
                     </label>
 
-                    <input
-                        id="password"
-                        type="password"
-                        autoComplete="new-password"
-                        {...register('password', {
-                            required: 'La contraseña es obligatoria',
-                            minLength: {
-                                value: 8,
-                                message: 'Debe tener al menos 8 caracteres'
-                            }
-                        })}
-                        className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
-                        placeholder="Nueva contraseña"
-                    />
+                    <div className="relative">
+                        <input
+                            id="password"
+                            type={showPassword ? "text" : "password"}
+                            autoComplete="new-password"
+                            {...register('password', {
+                                required: 'La contraseña es obligatoria',
+                                minLength: {
+                                    value: 8,
+                                    message: 'Debe tener al menos 8 caracteres'
+                                },
+                                deps: ['confirmpassword']
+                            })}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 pr-10 text-white placeholder:text-red-100/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
+                            placeholder="Nueva contraseña"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                            className="absolute inset-y-0 right-3 flex items-center text-red-100 transition hover:text-white"
+                        >
+                            {showPassword ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}
+                        </button>
+                    </div>
 
                     {errors.password && (
                         <p className="mt-1 text-sm text-red-200">
@@ -140,19 +152,29 @@ export const NewPassword = () => {
                         Confirmar contraseña
                     </label>
 
-                    <input
-                        id="confirmpassword"
-                        type="password"
-                        autoComplete="new-password"
-                        {...register('confirmpassword', {
-                            required: 'Debes confirmar tu contraseña',
-                            validate: value =>
-                                value === password ||
-                                'Las contraseñas no coinciden'
-                        })}
-                        className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
-                        placeholder="Repite tu contraseña"
-                    />
+                    <div className="relative">
+                        <input
+                            id="confirmpassword"
+                            type={showConfirm ? "text" : "password"}
+                            autoComplete="new-password"
+                            {...register('confirmpassword', {
+                                required: 'Debes confirmar tu contraseña',
+                                validate: value =>
+                                    value === password ||
+                                    'Las contraseñas no coinciden'
+                            })}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 pr-10 text-white placeholder:text-red-100/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
+                            placeholder="Repite tu contraseña"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowConfirm(!showConfirm)}
+                            aria-label={showConfirm ? "Ocultar confirmación" : "Mostrar confirmación"}
+                            className="absolute inset-y-0 right-3 flex items-center text-red-100 transition hover:text-white"
+                        >
+                            {showConfirm ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}
+                        </button>
+                    </div>
 
                     {errors.confirmpassword && (
                         <p className="mt-1 text-sm text-red-200">
