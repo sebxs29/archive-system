@@ -4,12 +4,15 @@ import { useForm } from "react-hook-form"
 import { useNavigate, Link } from "react-router"
 import { useFetch } from "../hooks/useFetch"
 
+import storeAuth from "../store/storeAuth"
+
 const Login = () => {
 
     const [showPassword, setShowPassword] = useState(false)
 
     const navigate = useNavigate()
     const { fetchDataBackend, loading } = useFetch()
+    const setAuth = storeAuth((state) => state.setAuth)
 
     const {
         register,
@@ -22,9 +25,8 @@ const Login = () => {
         const response = await fetchDataBackend(url, data, 'POST')
 
         if (response?.token) {
-            localStorage.setItem('token', response.token)
-            localStorage.setItem('usuario', JSON.stringify(response.usuario))
-            navigate('/')
+            setAuth({ token: response.token, usuario : response.usuario })
+            navigate('/dashboard')
         }
     }
 

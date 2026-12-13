@@ -7,25 +7,33 @@ import Login from './pages/Login'
 import { RecoverPassword } from './pages/RecoverPassword'
 import { NewPassword } from './pages/NewPassword'
 import { Confirmacion } from './pages/Confirmacion'
-
+import { Dashboard } from './pages/Dashboard'
 import { ToastContainer } from 'react-toastify'
+
+import PublicRoute from './routes/PublicRoute'
+import PrivateRoute from './routes/PrivateRoute'
 
 function App() {
   return (
     <BrowserRouter>
       <ToastContainer/>
       <Routes>
-        <Route path="/" element={<Home />} />
-        
-        <Route path="/register" element={<Register/>} />
+          {/* Siempre accesibles */}
+          <Route path="/" element={<Home />} />
+          <Route path="/confirmacion" element={<Confirmacion />} />
+          <Route path="/new-password/:token" element={<NewPassword />} />
 
-        <Route path="/login" element={<Login/>}/>
+          {/* Solo sin sesión */}
+          <Route element={<PublicRoute />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/recover-password" element={<RecoverPassword />} />
+          </Route>
 
-        <Route path='/recover-password' element={<RecoverPassword/>}/>
-
-        <Route path='/new-password/:token' element={<NewPassword/>}/>
-
-        <Route path='confirmacion' element={<Confirmacion/>}/>
+          {/* Solo con sesión */}
+          <Route element={<PrivateRoute />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+          </Route>
       </Routes>
     </BrowserRouter>
   )
