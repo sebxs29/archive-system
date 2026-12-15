@@ -47,39 +47,45 @@ const FormProfile = () => {
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-            <h2 className="font-black text-2xl mb-4 text-[#193e4b9b]">Actualizar perfil</h2>
+        <section className="rounded-2xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+            <div className="mb-6">
+                <p className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-red-200/80">Tu cuenta</p>
+                <h2 className="text-2xl font-bold text-white">Actualizar perfil</h2>
+                <p className="mt-2 text-sm text-red-100/75">Mantén tus datos personales actualizados.</p>
+            </div>
             <form onSubmit={handleSubmit}>
-                <div>
-                    <label className="mb-2 block text-sm font-semibold">Nombre</label>
-                    <input type="text" name="nombre" value={form.nombre} onChange={handleChange}
-                        className="block w-full rounded-md border border-gray-300 py-1 px-2 text-gray-500 mb-5" />
-                </div>
-                <div>
-                    <label className="mb-2 block text-sm font-semibold">Apellido</label>
-                    <input type="text" name="apellido" value={form.apellido} onChange={handleChange}
-                        className="block w-full rounded-md border border-gray-300 py-1 px-2 text-gray-500 mb-5" />
-                </div>
-                <div>
-                    <label className="mb-2 block text-sm font-semibold">Dirección</label>
-                    <input type="text" name="direccion" value={form.direccion} onChange={handleChange}
-                        className="block w-full rounded-md border border-gray-300 py-1 px-2 text-gray-500 mb-5" />
-                </div>
-                <div>
-                    <label className="mb-2 block text-sm font-semibold">Teléfono</label>
-                    <input type="text" name="celular" value={form.celular} onChange={handleChange}
-                        className="block w-full rounded-md border border-gray-300 py-1 px-2 text-gray-500 mb-5" />
-                </div>
-                <div>
-                    <label className="mb-2 block text-sm font-semibold">Correo electrónico</label>
-                    <input type="email" name="email" value={form.email} onChange={handleChange}
-                        className="block w-full rounded-md border border-gray-300 py-1 px-2 text-gray-500 mb-5" />
+                <div className="grid gap-x-5 sm:grid-cols-2">
+                    <div className="mb-5">
+                        <label htmlFor="profile-nombre" className="mb-2 block text-sm font-medium text-red-50">Nombre</label>
+                        <input id="profile-nombre" type="text" name="nombre" value={form.nombre} onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400" />
+                    </div>
+                    <div className="mb-5">
+                        <label htmlFor="profile-apellido" className="mb-2 block text-sm font-medium text-red-50">Apellido</label>
+                        <input id="profile-apellido" type="text" name="apellido" value={form.apellido} onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400" />
+                    </div>
+                    <div className="mb-5 sm:col-span-2">
+                        <label htmlFor="profile-direccion" className="mb-2 block text-sm font-medium text-red-50">Dirección</label>
+                        <input id="profile-direccion" type="text" name="direccion" value={form.direccion} onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400" />
+                    </div>
+                    <div className="mb-5">
+                        <label htmlFor="profile-celular" className="mb-2 block text-sm font-medium text-red-50">Teléfono</label>
+                        <input id="profile-celular" type="text" name="celular" value={form.celular} onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400" />
+                    </div>
+                    <div className="mb-5 sm:col-span-2">
+                        <label htmlFor="profile-email" className="mb-2 block text-sm font-medium text-red-50">Correo electrónico</label>
+                        <input id="profile-email" type="email" name="email" value={form.email} onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 p-3 text-white placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400" />
+                    </div>
                 </div>
                 <input type="submit"
-                    className="bg-gray-800 p-2 mt-5 text-slate-300 font-bold rounded-lg hover:bg-gray-600 cursor-pointer transition-all"
+                    className="mt-2 w-full cursor-pointer rounded-lg bg-gradient-to-r from-red-500 to-rose-600 p-3 font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:from-red-600 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 focus:ring-offset-red-900 sm:w-auto sm:px-8"
                     value="Guardar cambios" />
             </form>
-        </div>
+        </section>
     )
 }
 
