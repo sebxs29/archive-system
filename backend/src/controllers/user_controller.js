@@ -244,6 +244,10 @@ const actualizarPassword = async (req, res) => {
         return res.status(400).json({ msg: 'Todos los campos son obligatorios' })
     }
 
+    if (passwordnuevo.length < 8) {
+        return res.status(400).json({ msg: "La nueva contraseña debe tener al menos 8 caracteres"})
+    }
+
     try {
         const user = await User.findById(id)
 
@@ -253,6 +257,11 @@ const actualizarPassword = async (req, res) => {
 
         if (!(await user.matchPassword(passwordactual))) {
             return res.status(401).json({ msg: 'La contraseña actual es incorrecta' })
+        }
+
+        // EVITAR REUTILIZAR LA MISMA CONTRASEÑA
+        if (await user.matchPassword(passwordnuevo)) {
+            return res.status(400).json({ msg: "La nueva contraseña no puede ser igual a la anterior"})
         }
 
         user.password = await user.encryptPassword(passwordnuevo)

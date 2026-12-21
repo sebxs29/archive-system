@@ -4,6 +4,7 @@ import storeAuth from '../store/storeAuth'
 import storeProfile from '../store/storeProfile'
 import { CardProfile } from '../components/profile/CardProfile'
 import FormProfile from '../components/profile/FormProfile'
+import FormPassword from '../components/profile/FormPassword'
 
 export const Dashboard = () => {
     const usuario = storeAuth((state) => state.usuario)
@@ -47,7 +48,10 @@ export const Dashboard = () => {
 
                 <section aria-label="Perfil de usuario" className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr]">
                     <CardProfile />
-                    <FormProfile />
+                    <div>
+                        <FormProfile/>
+                        <FormPassword/>
+                    </div>
                 </section>
             </div>
         </main>
