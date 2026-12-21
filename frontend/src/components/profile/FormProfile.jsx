@@ -82,7 +82,7 @@ const FormProfile = () => {
                     </div>
                 </div>
                 <input type="submit"
-                    className="mt-2 w-full cursor-pointer rounded-lg bg-gradient-to-r from-red-500 to-rose-600 p-3 font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:from-red-600 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 focus:ring-offset-red-900 sm:w-auto sm:px-8"
+                    className="btn-primary mt-2"
                     value="Guardar cambios" />
             </form>
         </section>

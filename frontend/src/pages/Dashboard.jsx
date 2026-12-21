@@ -40,7 +40,7 @@ export const Dashboard = () => {
                     </div>
                     <button
                         onClick={handleLogout}
-                        className="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-red-500 to-rose-600 px-5 py-3 font-semibold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:from-red-600 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 focus:ring-offset-red-900 sm:w-auto"
+                        className="btn-primary btn-primary--fit"
                     >
                         Cerrar sesión
                     </button>

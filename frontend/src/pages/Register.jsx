@@ -114,7 +114,7 @@ export const Register = () => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="mt-2 w-full rounded-lg bg-gradient-to-r from-red-500 to-rose-600 p-3 font-semibold text-white shadow-lg transition hover:from-red-600 hover:to-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="btn-primary mt-2"
                     >
                         {loading ? "Registrando..." : "Registrarse"}
                     </button>

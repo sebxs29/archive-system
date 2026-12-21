@@ -91,86 +91,116 @@ const FormPassword = () => {
             setLoading(false)
         }
     }
-  return (
-    <section>
-        <div>
-            <p>Seguridad</p>
-            <h2>Cambiar contraseña</h2>
-            <p>Al cambiarla, tu sesión se cerrará y deberás iniciar sesión con la nueva</p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-            <div>
-                <label htmlFor="password-actual">Contraseña actual</label>
-                <div>
-                    <input id="password-actual"
-                        type={show.passwordactual ? 'text': 'password'}
-                        name="passwordactual"
-                        autoComplete="current-password"
-                        value={form.passwordactual}
-                        onChange={handleChange}
-                    />
-
-                    <button
-                        type="button"
-                        onClick={() => toggleShow('passwordactual')}
-                        aria-label={show.passwordactual ? 'Ocultar contraseña' : 'Mostrar contrraseña'}
-                    >
-                        {show.passwordactual ? <MdVisibilityOff size={20}/> : <MdVisibility size={20}/>}
-                    </button>
-                </div>
-
+    return (
+        <section className="mt-6 rounded-2xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+            <div className="mb-6">
+                <p className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-red-200/80">
+                    Seguridad
+                </p>
+                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    Cambiar contraseña
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-red-100/75">
+                    Al cambiarla, tu sesión se cerrará y deberás iniciar sesión con la nueva
+                </p>
             </div>
 
-            <diV>
-                <label htmlFor="password-nuevo">Nueva contraseña</label>
+            <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                    <input id="password-nuevo"
-                    type={show.passwordnuevo ? 'text' : 'password'} 
-                    name="passwordnuevo"
-                    autoComplete="new-password"
-                    value={form.passwordnuevo}
-                    onChange={handleChange}
-                    />        
-                    
-                    <button
-                        type="button"
-                        onClick={() => toggleShow('passwordnuevo')}
-                        aria-label={show.passwordnuevo ? 'Ocultar nueva contraseña' :'Mostrar nueva contraseña'}
-                    >
-                        {show.passwordnuevo ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}    
-                    </button>        
+                    <label htmlFor="password-actual" className="mb-2 block text-sm font-medium text-red-50">
+                        Contraseña actual
+                    </label>
+                    <div className="relative">
+                        <input id="password-actual"
+                            type={show.passwordactual ? 'text': 'password'}
+                            name="passwordactual"
+                            autoComplete="current-password"
+                            value={form.passwordactual}
+                            onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 px-4 py-3.5 pr-12 text-white shadow-inner placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => toggleShow('passwordactual')}
+                            aria-label={show.passwordactual ? 'Ocultar contraseña' : 'Mostrar contrraseña'}
+                            className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-red-100/70 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-300"
+                        >
+                            {show.passwordactual ? <MdVisibilityOff size={20}/> : <MdVisibility size={20}/>}
+                        </button>
+                    </div>
                 </div>
 
-            </diV>
-
-            <div>
-                <label htmlFor="password-confirmar">Confirmar nueva contraseña</label>
                 <div>
-                    <input id="password-confirmar"
-                        type={show.confirmarpassword ? 'text' : 'password'}
-                        name="confirmarpassword"
-                        autoComplete="new-password"
-                        value={form.confirmarpassword}
-                        onChange={handleChange}
-                    />
-                    <button
-                        type="button"
-                        onClick={() => toggleShow('confirmarpassword')}
-                        aria-label={show.confirmarpassword ? 'Ocultar confirmar contraseña' : 'Mostrar confirmar contraseña'}
-                    >
-                        {show.confirmarpassword ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}
-                    </button>
+                    <label htmlFor="password-nuevo" className="mb-2 block text-sm font-medium text-red-50">
+                        Nueva contraseña
+                    </label>
+                    <div className="relative">
+                        <input id="password-nuevo"
+                            type={show.passwordnuevo ? 'text' : 'password'}
+                            name="passwordnuevo"
+                            autoComplete="new-password"
+                            value={form.passwordnuevo}
+                            onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 px-4 py-3.5 pr-12 text-white shadow-inner placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => toggleShow('passwordnuevo')}
+                            aria-label={show.passwordnuevo ? 'Ocultar nueva contraseña' :'Mostrar nueva contraseña'}
+                            className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-red-100/70 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-300"
+                        >
+                            {show.passwordnuevo ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}
+                        </button>
+                    </div>
                 </div>
 
-            </div>
+                <div>
+                    <label htmlFor="password-confirmar" className="mb-2 block text-sm font-medium text-red-50">
+                        Confirmar nueva contraseña
+                    </label>
+                    <div className="relative">
+                        <input id="password-confirmar"
+                            type={show.confirmarpassword ? 'text' : 'password'}
+                            name="confirmarpassword"
+                            autoComplete="new-password"
+                            value={form.confirmarpassword}
+                            onChange={handleChange}
+                            className="w-full rounded-lg border border-white/30 bg-white/10 px-4 py-3.5 pr-12 text-white shadow-inner placeholder:text-red-100/50 transition focus:border-transparent focus:outline-none focus:ring-2 focus:ring-red-400"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => toggleShow('confirmarpassword')}
+                            aria-label={show.confirmarpassword ? 'Ocultar confirmar contraseña' : 'Mostrar confirmar contraseña'}
+                            className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-red-100/70 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-300"
+                        >
+                            {show.confirmarpassword ? <MdVisibilityOff size={20} /> : <MdVisibility size={20} />}
+                        </button>
+                    </div>
+                </div>
 
-            <button type="submit" disabled={loading}>
-                {loading ? 'Actualizando...' : 'Actualizar contraseña'}
-            </button>
-        </form>
-    </section>
-  )
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="btn-primary mt-1"
+                >
+                    <span className="inline-flex items-center justify-center gap-2">
+                        {loading && (
+                            <svg
+                                aria-hidden="true"
+                                className="h-5 w-5 animate-spin"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                            >
+                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                            </svg>
+                        )}
+                        {loading ? 'Actualizando...' : 'Actualizar contraseña'}
+                    </span>
+                </button>
+            </form>
+        </section>
+    )
 }
 
 export default FormPassword
