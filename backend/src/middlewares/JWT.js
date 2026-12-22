@@ -10,35 +10,37 @@ const crearTokenJWT = (id, rol) => {
 const verificarTokenJWT = async (req, res, next) => {
     const authorization = req.header('Authorization')
 
-    if (!authorization) {
-        return res.status(401).json({ msg: 'No hay token, autorización denegada' })
+    if (!authorization || !authorization.startsWith('Bearer ')) {
+        return res.status(401).json({ msg: 'Acceso denegado: token no proporcionado' })
     }
 
     try {
         const token = authorization.split(' ')[1]
 
         if (!token) {
-            return res.status(401).json({ msg: 'Token no válido' })
+            return res.status(401).json({ msg: 'Acceso denegado: token no proporcionado' })
         }
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
 
-        const user = await User.findById(decoded.id)
+        const user = await User.findById(decoded.id).select('-password')
 
         if (!user) {
-            return res.status(401).json({ msg: 'Usuario no encontrado' })
+            return res.status(401).json({ msg: 'Sesión no válida' })
         }
 
-        if (user.rol !== 'usuario') {
-            return res.status(401).json({ msg: 'No tienes permiso para acceder a este recurso' })
+        if (!user.status) {
+            return res.status(401).json({ msg: 'Cuenta desactivada' })
         }
 
+        req.user = user
         req.userHeader = user
+        req.id = user._id
 
         next()
     } catch (error) {
         console.error(error)
-        return res.status(401).json({ msg: 'Token no válido' })
+        return res.status(401).json({ msg: 'Token inválido o expirado' })
     }
 }
 

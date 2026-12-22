@@ -164,6 +164,10 @@ const login = async (req, res) => {
             return res.status(401).json({ msg: 'Contraseña incorrecta' })
         }
 
+        if (!user.status) {
+            return res.status(403).json({ msg: 'Cuenta desactivada. Contacta al administrador' })
+        }
+
         const token = crearTokenJWT(user._id, user.rol)
 
         res.json({
