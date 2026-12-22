@@ -13,11 +13,11 @@ const userSchema = mongoose.Schema({
     },
     direccion: {
         type: String,
-        required: true
+        default: ''        // ya no obligatorio: el admin no lo conoce al crear la cuenta
     },
     celular: {
         type: String,
-        required: true
+        default: ''        // ya no obligatorio
     },
     email: {
         type: String,
@@ -32,7 +32,7 @@ const userSchema = mongoose.Schema({
     },
     status: {
         type: Boolean,
-        default: true
+        default: true      // false = cuenta desactivada
     },
     token: {
         type: String,
@@ -44,7 +44,7 @@ const userSchema = mongoose.Schema({
     },
     rol: {
         type: String,
-        required: true,
+        enum: ['admin', 'usuario'],   // evita valores inválidos
         default: 'usuario'
     }
 }, {
